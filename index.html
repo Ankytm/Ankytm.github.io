@@ -1,419 +1,1923 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ankit Maheshwari | Senior Android Engineer</title>
-<meta name="description" content="Senior Android Engineer with 8+ years experience in Kotlin, Jetpack Compose, Android SDK, Architecture, and SDK Integrations.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0D1321;
-    --surface: #141B2E;
-    --surface-2: #1B2438;
-    --border: #262F47;
-    --text: #ECEFF6;
-    --text-muted: #8892A8;
-    --accent: #3DDC84;
-    --accent-dim: #2A9D63;
-    --accent-warm: #FF8A65;
-    --mono: 'JetBrains Mono', monospace;
-    --display: 'Space Grotesk', sans-serif;
-    --body: 'Inter', sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--body);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  ::selection { background: var(--accent); color: #05130B; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit Maheshwari — Senior Android Engineer</title>
+  <meta name="description" content="Senior Android Engineer with 8+ years building scalable Android apps with Kotlin, Jetpack Compose, and Clean Architecture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            android: {
+              DEFAULT: '#3DDC84',
+              bright: '#5AF09E',
+              dark: '#059669',
+            },
+            obsidian: {
+              950: '#05070B',
+              900: '#0A0E16',
+              850: '#0F1521',
+              800: '#151D2E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F7F8FA;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-solid: #FFFFFF;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #090D16;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.10);
+      --spotlight-color: rgba(5, 150, 105, 0.12);
+      --grid-line: rgba(15, 23, 42, 0.045);
+    }
 
-  /* NAV */
-  header {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: blur(10px);
-    background: rgba(13,19,33,0.85);
-    border-bottom: 1px solid var(--border);
-  }
-  nav.wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 68px;
-  }
-  .logo { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
-  .logo span { color: var(--accent); }
-  .navlinks { display: flex; gap: 32px; font-size: 14px; color: var(--text-muted); }
-  .navlinks a:hover { color: var(--text); }
-  .status-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-family: var(--mono); font-size: 12px; color: var(--accent);
-    border: 1px solid var(--accent-dim); border-radius: 999px;
-    padding: 5px 12px; background: rgba(61,220,132,0.06);
-  }
-  .status-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-  @media (max-width: 720px) { .navlinks { display: none; } }
+    html.dark {
+      --bg-canvas: #05070B;
+      --bg-surface: rgba(13, 18, 29, 0.78);
+      --bg-surface-solid: #0C111C;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #3DDC84;
+      --accent-soft: rgba(61, 220, 132, 0.12);
+      --spotlight-color: rgba(61, 220, 132, 0.15);
+      --grid-line: rgba(255, 255, 255, 0.032);
+    }
 
-  /* HERO */
-  .hero { padding: 96px 0 72px; }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
-  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent-warm); letter-spacing: 0.04em; margin-bottom: 18px; display: block; }
-  h1 {
-    font-family: var(--display); font-weight: 700; font-size: clamp(34px, 5vw, 52px);
-    line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 20px;
-  }
-  h1 .accent { color: var(--accent); }
-  .hero-desc { color: var(--text-muted); font-size: 17px; max-width: 480px; margin-bottom: 32px; }
-  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    font-family: var(--body); font-weight: 600; font-size: 14px;
-    padding: 12px 22px; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px;
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-  .btn-primary { background: var(--accent); color: #05130B; }
-  .btn-primary:hover { transform: translateY(-1px); background: #4EE595; }
-  .btn-ghost { border: 1px solid var(--border); color: var(--text); }
-  .btn-ghost:hover { border-color: var(--accent-dim); background: var(--surface-2); }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
 
-  /* device mockup */
-  .device {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-    padding: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
-  }
-  .device-bar { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; color: var(--text-muted); padding: 0 4px 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-  .device-bar .dot-row span { display:inline-block; width:6px; height:6px; border-radius:50%; background: var(--accent); margin-right:4px; }
-  .logline { font-family: var(--mono); font-size: 12.5px; color: var(--text-muted); padding: 3px 0; white-space: pre; }
-  .logline b { color: var(--accent); font-weight: 500; }
-  .logline .warm { color: var(--accent-warm); }
-  .stat-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 14px; }
-  .stat { background: var(--surface); padding: 14px 10px; text-align: center; }
-  .stat b { display: block; font-family: var(--display); font-size: 20px; color: var(--accent); }
-  .stat span { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  @media (max-width: 420px) { .stat-strip { grid-template-columns: repeat(2,1fr); } }
+    /* Subtle tactile noise grain overlay */
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.028;
+    }
 
-  section { padding: 72px 0; border-top: 1px solid var(--border); }
-  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
-  .section-num { font-family: var(--mono); color: var(--accent-warm); font-size: 13px; }
-  h2 { font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 50%, transparent 100%);
+    }
 
-  /* about */
-  .about-text { color: var(--text-muted); font-size: 16px; max-width: 680px; }
-  .about-text p + p { margin-top: 14px; }
+    /* Cursor-tracking spotlight card */
+    .spotlight-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
 
-  /* experience */
-  .timeline { position: relative; padding-left: 28px; }
-  .timeline::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background: var(--border); }
-  .role { position: relative; padding-bottom: 32px; }
-  .role:last-child { padding-bottom: 0; }
-  .role::before { content: ''; position: absolute; left: -28px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent-dim); }
-  .role.current::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(61,220,132,0.15); }
-  .role-title { font-weight: 600; font-size: 16.5px; }
-  .role-meta { font-family: var(--mono); font-size: 12.5px; color: var(--text-muted); margin: 4px 0 8px; }
-  .role-desc { color: var(--text-muted); font-size: 14.5px; max-width: 620px; }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight-color),
+        transparent 65%
+      );
+    }
 
-  /* skills */
-  .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  @media (max-width: 780px) { .skill-grid { grid-template-columns: repeat(2, 1fr); } }
-  .skill-cat h3 { font-family: var(--mono); font-size: 12px; color: var(--accent-warm); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
-  .skill-cat ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-  .skill-cat li { font-size: 14px; color: var(--text); }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
 
-  /* integrations */
-  .integration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  @media (max-width: 780px) { .integration-grid { grid-template-columns: 1fr 1fr; } }
-  .integration-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-  .integration-card h4 { font-size: 13px; color: var(--accent); margin-bottom: 8px; font-family: var(--mono); }
-  .integration-card p { font-size: 13.5px; color: var(--text-muted); }
+    .spotlight-card:hover {
+      border-color: var(--border-strong);
+    }
 
-  /* projects */
-  .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  @media (max-width: 780px) { .project-grid { grid-template-columns: 1fr; } }
-  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; transition: border-color 0.15s; }
-  .project-card:hover { border-color: var(--accent-dim); }
-  .project-card h4 { font-family: var(--display); font-size: 16px; margin-bottom: 8px; }
-  .project-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 14px; }
-  .project-link { font-family: var(--mono); font-size: 12.5px; color: var(--accent); display: inline-flex; align-items: center; gap: 5px; }
-  .project-link:hover { text-decoration: underline; }
+    .spotlight-interactive:hover {
+      border-color: rgba(61, 220, 132, 0.38);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.45);
+    }
 
-  /* education / languages */
-  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  @media (max-width: 780px) { .info-grid { grid-template-columns: 1fr; } }
-  .info-card h4 { font-family: var(--mono); font-size: 12px; color: var(--accent-warm); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
-  .info-card p { font-size: 14.5px; color: var(--text-muted); }
-  .info-card p.primary { color: var(--text); font-weight: 500; margin-bottom: 4px; }
+    html:not(.dark) .spotlight-interactive:hover {
+      border-color: rgba(5, 150, 105, 0.35);
+      box-shadow: 0 18px 38px -16px rgba(15, 23, 42, 0.14);
+    }
 
-  /* contact/footer */
-  footer { padding: 64px 0 40px; text-align: center; }
-  footer h2 { margin-bottom: 12px; }
-  footer p { color: var(--text-muted); max-width: 440px; margin: 0 auto 28px; }
-  .footer-links { display: flex; gap: 20px; justify-content: center; margin-top: 32px; font-size: 14px; color: var(--text-muted); flex-wrap: wrap; }
-  .footer-links a:hover { color: var(--accent); }
-  .copyright { margin-top: 40px; font-size: 12.5px; color: #4C5670; font-family: var(--mono); }
-</style>
+    /* Floating Glass Pill Nav */
+    .floating-nav {
+      background-color: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark .floating-nav {
+      background-color: rgba(10, 14, 22, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(61, 220, 132, 0.25);
+    }
+
+    html:not(.dark) .accent-pill {
+      border-color: rgba(5, 150, 105, 0.25);
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Titanium Flagship Android Phone Frame */
+    .phone-stage {
+      perspective: 1200px;
+    }
+
+    .phone-chassis {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      background: linear-gradient(145deg, #272E3F 0%, #111622 45%, #090C14 100%);
+      box-shadow:
+        0 34px 80px -20px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        0 0 60px -15px rgba(61, 220, 132, 0.22);
+    }
+
+    html:not(.dark) .phone-chassis {
+      box-shadow:
+        0 32px 70px -18px rgba(15, 23, 42, 0.32),
+        0 0 0 1px rgba(15, 23, 42, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 0 50px -15px rgba(5, 150, 105, 0.22);
+    }
+
+    .phone-screen {
+      background: linear-gradient(180deg, #090D16 0%, #0D1320 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    /* Marquee Animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    /* Pulse & Entrance animations */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: subtleFloat 6s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      background-color: rgba(3, 5, 10, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(61, 220, 132, 0.45); }
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-<header>
-  <nav class="wrap">
-    <div class="logo">Ankit<span>.</span>M</div>
-    <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <span class="status-pill">Open to roles</span>
-  </nav>
-</header>
+  <!-- Ambient Atmospheric Background -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+    <div class="absolute inset-0 noise-overlay"></div>
+    <!-- Primary Emerald Aurora -->
+    <div class="absolute -top-48 left-1/2 -translate-x-1/2 w-[960px] h-[520px] rounded-full opacity-20 dark:opacity-[0.16] blur-3xl"
+         style="background: radial-gradient(ellipse at center, #3DDC84 0%, rgba(20, 184, 166, 0.25) 40%, transparent 72%);"></div>
+    <!-- Secondary Deep Indigo Depth Orb -->
+    <div class="absolute top-32 -right-32 w-[520px] h-[520px] rounded-full opacity-10 dark:opacity-[0.12] blur-3xl"
+         style="background: radial-gradient(circle, #6366F1 0%, transparent 70%);"></div>
+  </div>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">// SENIOR ANDROID ENGINEER</span>
-      <h1>Minimal code.<br>Maximum <span class="accent">impact.</span></h1>
-      <p class="hero-desc">8+ years building scalable Android apps with Kotlin, Jetpack Compose, and modern architecture — shipping features that hold up in production, not just in demos.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">Contact me</a>
-        <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1QABWomVNbweyRa2ZkLsp3GvQ1e0v9iIk?usp=sharing" target="_blank" rel="noopener">Download resume</a>
-        <a class="btn btn-ghost" href="https://github.com/ankytm" target="_blank" rel="noopener">GitHub ↗</a>
+  <!-- Floating Glass Pill Navigation -->
+  <header class="sticky top-0 z-40 px-4 pt-3 sm:pt-4">
+    <div class="max-w-5xl mx-auto floating-nav rounded-full px-3 sm:px-4 h-14 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 pl-1 group shrink-0">
+        <span class="w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold bg-gradient-to-br from-emerald-500/25 to-teal-500/10 text-emerald-700 dark:text-[#3DDC84] border border-emerald-500/35 group-hover:scale-105 transition-transform">
+          AM
+        </span>
+        <span class="font-semibold tracking-tight text-sm sm:text-base">
+          Ankit<span class="accent-text">.M</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400" aria-label="Primary">
+        <a href="#about" class="nav-link px-3 py-1.5 rounded-full hover:text-slate-950 dark:hover:text-white transition-all">Impact</a>
+        <a href="#experience" class="nav-link px-3 py-1.5 rounded-full hover:text-slate-950 dark:hover:text-white transition-all">Experience</a>
+        <a href="#architecture" class="nav-link px-3 py-1.5 rounded-full hover:text-slate-950 dark:hover:text-white transition-all">Stack &amp; SDKs</a>
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-full hover:text-slate-950 dark:hover:text-white transition-all">Projects</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-full hover:text-slate-950 dark:hover:text-white transition-all">Contact</a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="cmdPaletteBtn" type="button"
+                class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 transition-colors"
+                aria-label="Open command palette">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span>Quick Jump</span>
+          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-white dark:bg-white/10 text-slate-500 dark:text-slate-300">⌘K</kbd>
+        </button>
+
+        <button id="themeToggleBtn" type="button"
+                class="w-9 h-9 rounded-full flex items-center justify-center border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:border-emerald-500/40 transition-colors"
+                aria-label="Toggle color theme">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <button id="mobileMenuBtn" type="button"
+                class="md:hidden w-9 h-9 rounded-full flex items-center justify-center border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/5 text-slate-700 dark:text-slate-300"
+                aria-label="Toggle navigation menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
       </div>
     </div>
-    <div class="device">
-      <div class="device-bar">
-        <span>adb logcat --tag=career</span>
-        <span class="dot-row"><span></span><span></span><span></span></span>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-5xl mx-auto mt-2 floating-nav rounded-2xl p-2 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Impact</a>
+      <a href="#experience" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Experience</a>
+      <a href="#architecture" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Stack &amp; SDKs</a>
+      <a href="#projects" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Projects</a>
+      <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Contact</a>
+      <button id="mobileCmdBtn" type="button" class="w-full text-left flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-600 dark:text-[#3DDC84] hover:bg-slate-100 dark:hover:bg-white/5">
+        <i data-lucide="command" class="w-4 h-4"></i>
+        <span>Open Quick Jump (⌘K)</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- HERO SECTION -->
+    <section class="pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Editorial Display -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Luminous Availability Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full accent-pill text-[11px] font-mono font-medium tracking-wide">
+            <span class="relative flex h-2 w-2">
+              <span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 dark:bg-[#3DDC84]"></span>
+            </span>
+            <span>SENIOR ANDROID ENGINEER · OPEN TO ROLES</span>
+          </div>
+
+          <!-- Monumental Mixed-Serif Display Headline -->
+          <div class="space-y-4">
+            <h1 class="text-5xl sm:text-6xl lg:text-[68px] font-extrabold tracking-[-0.04em] leading-[1.02]">
+              Minimal code.<br />
+              <span class="font-serif italic font-normal tracking-[-0.01em] bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-400 dark:from-[#5AF09E] dark:via-[#3DDC84] dark:to-teal-200 bg-clip-text text-transparent">
+                Maximum impact.
+              </span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+              I'm <strong class="text-slate-950 dark:text-white font-semibold">Ankit Maheshwari</strong> — 8+ years architecting production Android systems in Kotlin, Jetpack Compose, and Clean Architecture that hold up at <span class="text-slate-900 dark:text-slate-200 font-medium">10M+ user scale</span>, not just in demos.
+            </p>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#contact"
+               class="group inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-[#3DDC84] dark:hover:bg-[#5AF09E] text-white dark:text-obsidian-950 shadow-xl shadow-emerald-500/25 transition-all">
+              <span>Start a Conversation</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1QABWomVNbweyRa2ZkLsp3GvQ1e0v9iIk?usp=sharing"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold spotlight-card text-slate-800 dark:text-slate-100 hover:border-emerald-500/40">
+              <i data-lucide="file-text" class="w-4 h-4 accent-text"></i>
+              <span>Resume</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60"></i>
+            </a>
+
+            <a href="https://github.com/ankytm"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center w-11 h-11 rounded-full spotlight-card text-slate-700 dark:text-slate-300 hover:border-emerald-500/40 hover:text-emerald-500"
+               aria-label="GitHub Profile" title="GitHub">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/ankytmaheshwari/"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center w-11 h-11 rounded-full spotlight-card text-slate-700 dark:text-slate-300 hover:border-emerald-500/40 hover:text-emerald-500"
+               aria-label="LinkedIn Profile" title="LinkedIn">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+
+            <button id="heroCopyEmailBtn" type="button"
+                    class="inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs font-mono spotlight-card text-slate-700 dark:text-slate-300 hover:border-emerald-500/40">
+              <i data-lucide="copy" class="w-3.5 h-3.5 accent-text"></i>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <!-- High-Signal Credentials Strip -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
+            <div class="spotlight-card rounded-2xl px-4 py-3">
+              <div class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight accent-text" data-count-to="99.9" data-suffix="%">99.9%</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Crash-free rate</div>
+            </div>
+            <div class="spotlight-card rounded-2xl px-4 py-3">
+              <div class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight text-slate-950 dark:text-white" data-count-to="10" data-suffix="M+">10M+</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Scale users</div>
+            </div>
+            <div class="spotlight-card rounded-2xl px-4 py-3">
+              <div class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight text-slate-950 dark:text-white" data-count-to="20" data-suffix="+">20+</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Apps shipped</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Titanium Android Flagship Phone -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div id="phoneStage" class="phone-stage w-full max-w-[338px]">
+            <div id="phoneChassis" class="phone-chassis rounded-[42px] p-[10px] relative select-none">
+              <!-- Side Hardware Buttons -->
+              <div class="absolute -right-[3px] top-24 w-[3px] h-12 rounded-r bg-slate-500/50"></div>
+              <div class="absolute -right-[3px] top-40 w-[3px] h-16 rounded-r bg-slate-500/40"></div>
+
+              <!-- Phone Screen -->
+              <div class="phone-screen rounded-[33px] overflow-hidden text-slate-100 flex flex-col min-h-[530px] relative">
+                <!-- Android Status Bar + Punch Hole -->
+                <div class="px-5 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono text-slate-400 relative">
+                  <span>18:00</span>
+                  <span class="w-3.5 h-3.5 rounded-full bg-black border border-white/10 shadow-inner"></span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[#3DDC84] text-[10px]">5G</span>
+                    <span class="inline-flex items-center w-5 h-2.5 rounded-[3px] border border-slate-500 p-[1px]">
+                      <span class="w-full h-full bg-[#3DDC84] rounded-[1px]"></span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Interactive Mode Switcher inside Device -->
+                <div class="px-4 pt-1 pb-3">
+                  <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-white/[0.05] border border-white/10 text-[11px] font-mono">
+                    <button id="heroTabLiveApp" type="button"
+                            class="py-1.5 rounded-xl font-semibold bg-[#3DDC84] text-obsidian-950 transition-all">
+                      Live App
+                    </button>
+                    <button id="heroTabLogcat" type="button"
+                            class="py-1.5 rounded-xl font-medium text-slate-400 hover:text-white transition-all">
+                      logcat
+                    </button>
+                    <button id="heroTabArch" type="button"
+                            class="py-1.5 rounded-xl font-medium text-slate-400 hover:text-white transition-all">
+                      arch
+                    </button>
+                  </div>
+                </div>
+
+                <!-- SCREEN 1: Flagship Tata CLiQ Luxury Live Telemetry Preview -->
+                <div id="heroPanelLiveApp" class="px-4 pb-4 flex-1 flex flex-col justify-between gap-3">
+                  <!-- Mini Luxury App Hero Banner -->
+                  <div class="rounded-2xl p-4 relative overflow-hidden border border-white/10"
+                       style="background: linear-gradient(135deg, rgba(61,220,132,0.16) 0%, rgba(15,23,42,0.95) 60%, rgba(20,184,166,0.14) 100%);">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-[#3DDC84] mb-2">
+                      <span>FLAGSHIP PRODUCTION</span>
+                      <span class="px-1.5 py-0.5 rounded bg-[#3DDC84]/15 border border-[#3DDC84]/30">COMPOSE</span>
+                    </div>
+                    <div class="font-serif italic text-2xl text-white leading-tight">Tata CLiQ Luxury</div>
+                    <p class="text-[11px] text-slate-300 mt-1">Abylle Solutions · Oct 2022 – Aug 2026</p>
+
+                    <!-- Mini Performance Meters -->
+                    <div class="mt-3.5 space-y-2">
+                      <div>
+                        <div class="flex justify-between text-[10px] font-mono mb-1">
+                          <span class="text-slate-300">Crash-Free Sessions</span>
+                          <span class="text-[#3DDC84] font-semibold">99.9%</span>
+                        </div>
+                        <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                          <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-[#3DDC84]" style="width: 99.9%;"></div>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="rounded-xl bg-black/35 border border-white/10 p-2.5">
+                          <div class="font-mono text-sm font-bold text-[#3DDC84]">~25% ↓</div>
+                          <div class="text-[10px] text-slate-400">Load Times</div>
+                        </div>
+                        <div class="rounded-xl bg-black/35 border border-white/10 p-2.5">
+                          <div class="font-mono text-sm font-bold text-[#3DDC84]">~20% ↓</div>
+                          <div class="text-[10px] text-slate-400">Bug Reports</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Live Production Modules List -->
+                  <div class="space-y-1.5">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 px-1">Shipped Systems</div>
+                    <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px]">
+                      <span class="text-slate-200">Home &amp; Onboarding</span>
+                      <span class="font-mono text-[10px] text-[#3DDC84]">Jetpack Compose</span>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px]">
+                      <span class="text-slate-200">Checkout Flow</span>
+                      <span class="font-mono text-[10px] text-sky-400">Juspay / Hyper SDK</span>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 flex items-center justify-between text-[11px]">
+                      <span class="text-slate-200">Telemetry &amp; A/B</span>
+                      <span class="font-mono text-[10px] text-violet-400">Adobe · RudderStack</span>
+                    </div>
+                  </div>
+
+                  <a href="https://play.google.com/store/apps/details?id=com.tataunistore.luxury&hl=en_IN"
+                     target="_blank" rel="noopener noreferrer"
+                     class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors">
+                    <span>Inspect on Play Store</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#3DDC84]"></i>
+                  </a>
+                </div>
+
+                <!-- SCREEN 2: adb logcat --tag=career -->
+                <div id="heroPanelLogcat" class="hidden px-4 pb-4 flex-1 flex flex-col justify-between gap-3 font-mono text-[11px]">
+                  <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 space-y-2.5 flex-1">
+                    <div class="flex items-center justify-between text-[10px] text-slate-400 pb-2 border-b border-white/10">
+                      <span>$ adb logcat --tag=career</span>
+                      <span class="text-[#3DDC84]">● LIVE</span>
+                    </div>
+                    <div class="space-y-2 leading-relaxed">
+                      <div><span class="text-[#3DDC84]">I/Profile:</span> role = <span class="text-white font-semibold">"Sr. Android Engineer"</span></div>
+                      <div><span class="text-sky-400">I/Location:</span> Bangalore, KA</div>
+                      <div><span class="text-violet-400">I/Exp:</span> 8+ yrs · 20+ apps</div>
+                      <div><span class="text-amber-400">I/Stack:</span> Kotlin, Compose, Clean Arch</div>
+                      <div><span class="text-teal-400">I/Flagship:</span> Tata CLiQ Luxury @ Abylle</div>
+                      <div><span class="text-pink-400">I/Scale:</span> 10M+ users · 99.9% crash-free</div>
+                      <div class="pt-1"><span class="text-[#3DDC84]">I/Status:</span> <span class="text-[#3DDC84] font-semibold">available_for_hire = true</span></div>
+                    </div>
+                  </div>
+
+                  <button id="copyBriefBtn" type="button"
+                          class="w-full py-2.5 rounded-xl bg-[#3DDC84]/15 hover:bg-[#3DDC84]/25 border border-[#3DDC84]/35 text-[#3DDC84] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                    <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
+                    <span>Copy Recruiter Profile Brief</span>
+                  </button>
+                </div>
+
+                <!-- SCREEN 3: Clean Architecture Interactive Layers -->
+                <div id="heroPanelArch" class="hidden px-4 pb-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <p class="text-[10px] font-mono text-slate-400 px-1">Tap a layer to inspect production stack:</p>
+                  <div id="archLayers" class="space-y-1.5">
+                    <!-- Populated by JS -->
+                  </div>
+                  <div id="archInspector" class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-xs">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+
+                <!-- Android Gesture Bar -->
+                <div class="pb-2.5 pt-1 flex justify-center">
+                  <span class="w-24 h-1 rounded-full bg-white/25"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="logline"><b>I/Profile</b>: role = <span class="warm">Sr. Android Engineer</span></div>
-      <div class="logline"><b>I/Location</b>: Bangalore, KA</div>
-      <div class="logline"><b>I/Stack</b>: Kotlin, Compose, Clean Arch</div>
-      <div class="logline"><b>I/Current</b>: Tata Cliq Luxury @ Abylle</div>
-      <div class="logline"><b>I/Status</b>: <span class="warm">available_for_hire = true</span></div>
-      <div class="stat-strip">
-        <div class="stat"><b>8+</b><span>Years</span></div>
-        <div class="stat"><b>99.9%</b><span>Crash-Free</span></div>
-        <div class="stat"><b>10M+</b><span>Users</span></div>
-        <div class="stat"><b>25%</b><span>Load Time ↓</span></div>
-        <div class="stat"><b>20%</b><span>Bugs ↓</span></div>
-        <div class="stat"><b>20+</b><span>Apps</span></div>
+    </section>
+
+    <!-- KINETIC TECH STACK MARQUEE -->
+    <section class="py-5 border-y border-slate-200/80 dark:border-white/10 overflow-hidden marquee-wrap marquee-mask" aria-label="Core Technologies">
+      <div class="marquee-track gap-3">
+        <!-- Duplicated set for seamless loop -->
+        <div class="flex items-center gap-3 pr-3 font-mono text-xs text-slate-600 dark:text-slate-300">
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Kotlin</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Jetpack Compose</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Clean Architecture</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Coroutines &amp; Flow</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Dagger-Hilt</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Modularization</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Media3 ExoPlayer</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Juspay / Hyper SDK</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">RudderStack</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Adobe Analytics</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Snowplow</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Room DB &amp; Retrofit</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Firebase Remote Config</span>
+        </div>
+        <div class="flex items-center gap-3 pr-3 font-mono text-xs text-slate-600 dark:text-slate-300" aria-hidden="true">
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Kotlin</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Jetpack Compose</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Clean Architecture</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Coroutines &amp; Flow</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Dagger-Hilt</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Modularization</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Media3 ExoPlayer</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Juspay / Hyper SDK</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">RudderStack</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Adobe Analytics</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Snowplow</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Room DB &amp; Retrofit</span>
+          <span class="px-3.5 py-1.5 rounded-full spotlight-card">Firebase Remote Config</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. ASYMMETRIC BENTO: IMPACT & PHILOSOPHY -->
+    <section id="about" class="py-16 sm:py-20 scroll-mt-20 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest accent-text">01 // Impact &amp; Philosophy</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Engineered for <span class="font-serif italic font-normal accent-text">production reality.</span>
+          </h2>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+          Maintainable mobile products, clean architecture systems, robust SDK integrations, and elegant user experiences.
+        </p>
+      </div>
+
+      <!-- Asymmetric 12-Col Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Bento 1: Flagship Stability & Speed Telemetry (5 cols) -->
+        <div class="lg:col-span-5 spotlight-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider accent-text">Scale Reliability</span>
+              <h3 class="text-xl font-bold tracking-tight">Tata CLiQ Luxury Telemetry</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Memory leak &amp; ANR elimination across 10M+ active installs.</p>
+            </div>
+            <!-- Crisp SVG Stability Ring -->
+            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" class="text-slate-200 dark:text-white/10" stroke-width="5"></circle>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#3DDC84" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="1.6"></circle>
+              </svg>
+              <span class="absolute font-mono text-[11px] font-bold text-slate-900 dark:text-white">99.9%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl p-4 bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/5">
+              <div class="text-2xl sm:text-3xl font-extrabold tabular-nums accent-text">~25%</div>
+              <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">Faster Load Times</div>
+              <div class="text-[11px] text-slate-500 mt-1">Search, PDP &amp; PLP tuning</div>
+            </div>
+            <div class="rounded-2xl p-4 bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/5">
+              <div class="text-2xl sm:text-3xl font-extrabold tabular-nums accent-text">~20%</div>
+              <div class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">Fewer Bug Reports</div>
+              <div class="text-[11px] text-slate-500 mt-1">Clean Arch modularization</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2: Breadth Across Industries (4 cols) -->
+        <div class="lg:col-span-4 spotlight-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider accent-text">Domain Depth</span>
+            <div class="flex items-baseline gap-2">
+              <span class="text-4xl font-extrabold tabular-nums tracking-tight">8+</span>
+              <span class="text-sm text-slate-500 dark:text-slate-400 font-medium">years · 20+ apps shipped</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Strong ownership mindset shipping stable, production Android applications across five core verticals.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">E-Commerce</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">Fintech &amp; Wallets</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">Food Delivery</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">Media Streaming</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">Enterprise &amp; Mobility</span>
+          </div>
+        </div>
+
+        <!-- Bento 3: Engineering Pillars (3 cols) -->
+        <div class="lg:col-span-3 spotlight-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <span class="font-mono text-[11px] uppercase tracking-wider accent-text">Core Pillars</span>
+          <div class="space-y-3.5">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-[#3DDC84] flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold">Compose &amp; Clean Arch</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Modular, testable UI</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-[#3DDC84] flex items-center justify-center shrink-0">
+                <i data-lucide="gauge" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold">Zero-Compromise Stability</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">ANR &amp; leak profiling</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-[#3DDC84] flex items-center justify-center shrink-0">
+                <i data-lucide="plug-zap" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold">Enterprise SDKs</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Payments &amp; telemetry</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. EXPERIENCE TIMELINE -->
+    <section id="experience" class="py-16 border-t border-slate-200/80 dark:border-white/10 scroll-mt-20 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest accent-text">02 // Career Trajectory</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Work Experience</h2>
+        </div>
+        <button id="toggleAllExpBtn" type="button"
+                class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium spotlight-card hover:border-emerald-500/40 text-slate-700 dark:text-slate-300">
+          <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 accent-text"></i>
+          <span id="toggleAllExpLabel">Expand All Roles</span>
+        </button>
+      </div>
+
+      <div id="experienceList" class="relative space-y-4 before:hidden sm:before:block before:absolute before:left-[19px] before:top-6 before:bottom-6 before:w-px before:bg-gradient-to-b before:from-emerald-500/60 before:via-slate-300/60 dark:before:via-white/10 before:to-transparent">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 03. SKILLS & SDK ARCHITECTURE -->
+    <section id="architecture" class="py-16 border-t border-slate-200/80 dark:border-white/10 scroll-mt-20 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+        <div class="space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest accent-text">03 // Technical Arsenal</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Core Stack &amp; SDK Integrations</h2>
+        </div>
+
+        <div class="inline-flex p-1 rounded-full spotlight-card text-xs font-medium self-start sm:self-auto">
+          <button type="button" data-skill-tab="all"
+                  class="skill-tab-btn px-4 py-1.5 rounded-full transition-all bg-emerald-600 dark:bg-[#3DDC84] text-white dark:text-obsidian-950 font-semibold">
+            All (11)
+          </button>
+          <button type="button" data-skill-tab="core"
+                  class="skill-tab-btn px-4 py-1.5 rounded-full transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            Core Stack (5)
+          </button>
+          <button type="button" data-skill-tab="sdk"
+                  class="skill-tab-btn px-4 py-1.5 rounded-full transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            SDKs (6)
+          </button>
+        </div>
+      </div>
+
+      <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 04. PROJECTS SHOWCASE -->
+    <section id="projects" class="py-16 border-t border-slate-200/80 dark:border-white/10 scroll-mt-20 reveal">
+      <div class="space-y-2 mb-9">
+        <span class="font-mono text-xs uppercase tracking-widest accent-text">04 // Shipped Work</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Flagship &amp; <span class="font-serif italic font-normal accent-text">Production Apps</span>
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          From luxury e-commerce at 10M+ scale to open-source Kotlin media &amp; offline-first repositories and 17+ shipped client apps.
+        </p>
+      </div>
+
+      <!-- Featured Spotlight Cards (Top 3) -->
+      <div id="featuredProjectsGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-14">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Complete 20-App Archive -->
+      <div class="space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <h3 class="text-xl font-bold tracking-tight">Complete App Archive</h3>
+            <span id="projectCountBadge" class="font-mono text-xs px-3 py-0.5 rounded-full accent-pill tabular-nums">20 apps</span>
+          </div>
+
+          <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="projectSearchInput" type="text" placeholder="Search apps, domains, SDKs..."
+                   class="w-full pl-10 pr-9 py-2.5 rounded-full text-sm spotlight-card focus:outline-none focus:border-emerald-500/60 placeholder:text-slate-400 dark:placeholder:text-slate-500" />
+            <button id="clearSearchBtn" type="button" aria-label="Clear search"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="projectCategoryPills" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Archive Cards -->
+        <div id="projectsArchiveGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="projectsEmptyState" class="hidden spotlight-card rounded-3xl p-12 text-center space-y-3">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-400">
+            <i data-lucide="search-x" class="w-5 h-5"></i>
+          </div>
+          <p class="text-sm font-medium text-slate-700 dark:text-slate-300">No projects match that filter.</p>
+          <button id="resetProjectFiltersBtn" type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold accent-pill hover:opacity-90">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. EDUCATION, LANGUAGES & CONTACT FINALE -->
+    <section id="contact" class="py-16 border-t border-slate-200/80 dark:border-white/10 scroll-mt-20 reveal">
+      <div class="space-y-2 mb-9">
+        <span class="font-mono text-xs uppercase tracking-widest accent-text">05 // Credentials &amp; Contact</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Ready to ship <span class="font-serif italic font-normal accent-text">what's next.</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Contact Centerpiece -->
+        <div class="lg:col-span-7 spotlight-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-7 relative overflow-hidden">
+          <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full opacity-20 blur-3xl pointer-events-none"
+               style="background: radial-gradient(circle, #3DDC84 0%, transparent 70%);"></div>
+
+          <div class="space-y-3 relative">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full accent-pill text-[11px] font-mono font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-[#3DDC84]"></span>
+              Open to Senior Android Opportunities
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+              Available for full-time product engineering roles with strong teams and meaningful products.
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 max-w-lg">
+              Reach out directly via email or connect on LinkedIn and GitHub. Full resume is ready for immediate review.
+            </p>
+          </div>
+
+          <div class="space-y-3 relative">
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="mailto:ankytmaheshwari@gmail.com"
+                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-[#3DDC84] dark:hover:bg-[#5AF09E] text-white dark:text-obsidian-950 shadow-lg shadow-emerald-500/20 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Email Me</span>
+              </a>
+              <button id="contactCopyEmailBtn" type="button"
+                      class="inline-flex items-center gap-2 px-4 py-3 rounded-full text-xs sm:text-sm font-mono spotlight-card hover:border-emerald-500/40 text-slate-800 dark:text-slate-200">
+                <span>ankytmaheshwari@gmail.com</span>
+                <i data-lucide="copy" class="w-3.5 h-3.5 accent-text"></i>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <a href="https://www.linkedin.com/in/ankytmaheshwari/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium spotlight-card hover:border-emerald-500/40 text-slate-700 dark:text-slate-300">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 accent-text"></i>
+                <span>LinkedIn</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-60"></i>
+              </a>
+              <a href="https://github.com/ankytm" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium spotlight-card hover:border-emerald-500/40 text-slate-700 dark:text-slate-300">
+                <i data-lucide="github" class="w-3.5 h-3.5 accent-text"></i>
+                <span>GitHub</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-60"></i>
+              </a>
+              <a href="https://drive.google.com/drive/folders/1QABWomVNbweyRa2ZkLsp3GvQ1e0v9iIk?usp=sharing" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium spotlight-card hover:border-emerald-500/40 text-slate-700 dark:text-slate-300">
+                <i data-lucide="file-down" class="w-3.5 h-3.5 accent-text"></i>
+                <span>Resume Folder</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-60"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Languages -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="spotlight-card rounded-3xl p-7 space-y-3 flex-1">
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider accent-text">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              <span>Education</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold tracking-tight">Bachelor of Engineering</h3>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Electronics &amp; Communications</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                RGPV, Bhopal — Malwa Institute of Technology, Indore
+              </p>
+              <span class="inline-block mt-3 font-mono text-[11px] px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/10">
+                2011 – 2015
+              </span>
+            </div>
+          </div>
+
+          <div class="spotlight-card rounded-3xl p-7 space-y-3">
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider accent-text">
+              <i data-lucide="languages" class="w-4 h-4"></i>
+              <span>Languages</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/5">
+                <div class="text-sm font-bold">Hindi</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Native</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/5">
+                <div class="text-sm font-bold">English</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Professional</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-white/10 mt-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="font-mono">© 2027 Ankit Maheshwari — Senior Android Engineer</div>
+      <div class="flex items-center gap-5">
+        <span class="hidden sm:inline font-mono text-[11px]">Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">⌘K</kbd> anywhere</span>
+        <a href="#top" class="hover:text-emerald-600 dark:hover:text-[#3DDC84] transition-colors inline-flex items-center gap-1 font-medium">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+    <div class="spotlight-card rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 relative bg-white dark:bg-[#0D121D]">
+      <div class="flex items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <span id="modalProjectCategory" class="inline-block font-mono text-[11px] px-3 py-0.5 rounded-full accent-pill"></span>
+          <h3 id="modalProjectTitle" class="text-2xl font-bold tracking-tight"></h3>
+        </div>
+        <button id="closeProjectModalBtn" type="button" aria-label="Close project details"
+                class="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p id="modalProjectDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+      <div id="modalProjectHighlightsWrap" class="hidden space-y-2.5">
+        <div class="text-xs font-mono uppercase tracking-wider accent-text">Engineering Highlights</div>
+        <ul id="modalProjectHighlights" class="space-y-2 text-xs text-slate-600 dark:text-slate-300"></ul>
+      </div>
+
+      <div id="modalProjectTags" class="flex flex-wrap gap-1.5"></div>
+
+      <div class="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3">
+        <div id="modalProjectLinkWrap"></div>
+        <button id="closeProjectModalFooterBtn" type="button"
+                class="px-4 py-2 rounded-full text-xs font-medium spotlight-card hover:border-emerald-500/40 text-slate-700 dark:text-slate-300">
+          Close
+        </button>
       </div>
     </div>
   </div>
-</section>
 
-<section id="about">
-  <div class="wrap">
-    <div class="section-head"><span class="section-num">01</span><h2>About</h2></div>
-    <div class="about-text">
-      <p>Senior Android developer focused on building maintainable mobile products, clean architecture systems, robust SDK integrations, and elegant user experiences.</p>
-      <p>Experienced across e-commerce, fintech, food delivery, media streaming, and enterprise apps — with a strong ownership mindset and deep expertise in shipping stable Android applications at scale.</p>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="section-head"><span class="section-num">02</span><h2>Experience</h2></div>
-    <div class="timeline">
-      <div class="role current">
-        <div class="role-title">Sr. Android Developer</div>
-        <div class="role-meta">Abylle Solutions Pvt. Ltd · Oct 2022 – Aug- 2026</div>
-        <div class="role-desc">Building the Tata Cliq Luxury Android app with Jetpack Compose and modular Clean Architecture. Migrated the Onboarding and Home screens to Compose and optimized Search, PDP, and PLP pages. Maintained a 99.9% crash-free session rate across 10M+ users by resolving critical memory leaks and ANRs. Led modularization efforts that cut bug reports by ~20% and reduced load times by ~25%. Integrated Adobe Analytics, RudderStack, and Snowplow with Firebase Remote Config A/B testing, and implemented Juspay/Hyper SDK for secure checkout.</div>
+  <!-- Command Palette Modal (Cmd+K) -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-20 sm:pt-28 p-4" role="dialog" aria-modal="true" aria-label="Quick Jump Command Palette">
+    <div class="spotlight-card rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl bg-white dark:bg-[#0D121D]">
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-white/10">
+        <i data-lucide="search" class="w-4 h-4 accent-text shrink-0"></i>
+        <input id="cmdInput" type="text" placeholder="Type a command or jump to a section..."
+               class="w-full bg-transparent text-sm focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500" />
+        <button id="closeCmdBtn" type="button" class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-300">
+          ESC
+        </button>
       </div>
-      <div class="role">
-        <div class="role-title">Android Developer</div>
-        <div class="role-meta">Webvillee Technology Pvt. Ltd · Nov 2020 – Aug 2022</div>
-        <div class="role-desc">Implemented core features across multiple client products, optimized API layers and caching, and improved loading performance across apps.</div>
-      </div>
-      <div class="role">
-        <div class="role-title">Android Developer</div>
-        <div class="role-meta">SS Apps & Webs Technologies Pvt. Ltd · Mar 2019 – Jun 2020</div>
-        <div class="role-desc">Integrated Material Design UI, Data Binding, and In-App Purchases across production apps in a fast-paced service environment.</div>
-      </div>
-      <div class="role">
-        <div class="role-title">Android Developer</div>
-        <div class="role-meta">Makerites InfoTech Pvt. Ltd · Aug 2018 – Feb 2019</div>
-        <div class="role-desc">Delivered Android apps as an individual contributor alongside the backend team across multiple client projects.</div>
-      </div>
-      <div class="role">
-        <div class="role-title">Android Developer</div>
-        <div class="role-meta">Techrific Technologies Pvt. Ltd · Apr 2017 – Jul 2018</div>
-        <div class="role-desc">Started as an Android developer trainee, progressing to live client projects and building foundational skills across the stack.</div>
+      <div id="cmdResults" class="max-h-80 overflow-y-auto p-2 space-y-1">
+        <!-- Populated by JS -->
       </div>
     </div>
   </div>
-</section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head"><span class="section-num">03</span><h2>Core Skills</h2></div>
-    <div class="skill-grid">
-      <div class="skill-cat">
-        <h3>Languages</h3>
-        <ul><li>Kotlin</li><li>Java</li></ul>
-      </div>
-      <div class="skill-cat">
-        <h3>Android</h3>
-        <ul><li>Jetpack Compose</li><li>Android SDK</li><li>XML / Material UI</li></ul>
-      </div>
-      <div class="skill-cat">
-        <h3>Architecture</h3>
-        <ul><li>MVVM</li><li>Clean Architecture</li><li>Modularization</li><li>ViewModel / LiveData</li><li>Dependency Injection (Dagger-Hilt)</li><li>Navigation Component</li></ul>
-      </div>
-      <div class="skill-cat">
-        <h3>Async / Data</h3>
-        <ul><li>Coroutines</li><li>Flow</li><li>RxJava</li><li>Room DB</li><li>SQLite</li><li>Data Binding</li></ul>
-      </div>
-      <div class="skill-cat">
-        <h3>Tools & Process</h3>
-        <ul><li>Git</li><li>JIRA</li><li>Agile / Scrum / Kanban</li><li>CI/CD</li></ul>
-      </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold shadow-2xl flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-[#3DDC84] dark:text-emerald-600 shrink-0"></i>
+      <span id="toastMessage">Copied to clipboard</span>
     </div>
   </div>
-</section>
 
-<section id="sdk">
-  <div class="wrap">
-    <div class="section-head"><span class="section-num">04</span><h2>SDK & Integrations</h2></div>
-    <div class="integration-grid">
-      <div class="integration-card"><h4>ANALYTICS</h4><p>Adobe Analytics, RudderStack, Snowplow, Firebase Remote Config (A/B Testing)</p></div>
-      <div class="integration-card"><h4>PAYMENTS</h4><p>Juspay / Hyper SDK, In-App Purchases, Secure Checkout</p></div>
-      <div class="integration-card"><h4>MAPS & LOCATION</h4><p>Google Maps API, Geo Features</p></div>
-      <div class="integration-card"><h4>MEDIA</h4><p>Media3 ExoPlayer, Video Feed Systems</p></div>
-      <div class="integration-card"><h4>BACKEND</h4><p>REST APIs, JSON Parsing, Retrofit</p></div>
-      <div class="integration-card"><h4>QUALITY</h4><p>Firebase Crashlytics, CI/CD</p></div>
-    </div>
-  </div>
-</section>
+  <script>
+    (function () {
+      'use strict';
 
-<section id="projects">
-  <div class="wrap">
-    <div class="section-head"><span class="section-num">05</span><h2>Projects</h2></div>
-    <div class="project-grid">
-      <div class="project-card">
-        <h4>Tata Cliq Luxury</h4>
-        <p>Flagship luxury e-commerce Android app built with Jetpack Compose and Clean Architecture. Current work at Abylle Solutions.</p>
-        <a class="project-link" href="https://play.google.com/store/apps/details?id=com.tataunistore.luxury&hl=en_IN" target="_blank" rel="noopener">View on Play Store ↗</a>
-      </div>
-      <div class="project-card">
-        <h4>VideoFeed</h4>
-        <p>Android video feed app built with Media3 ExoPlayer and a custom controller synced to DefaultTimeBar.</p>
-        <a class="project-link" href="https://github.com/ankytm/VIdeoFeed" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </div>
-      <div class="project-card">
-        <h4>TMDB-App</h4>
-        <p>Movie discovery app in Kotlin using Retrofit and Room, built with offline support and search.</p>
-        <a class="project-link" href="https://github.com/ankytm/TMDB-App" target="_blank" rel="noopener">View on GitHub ↗</a>
-      </div>
-      <div class="project-card">
-        <h4>Bounty Sports</h4>
-        <p>Daily fantasy sports app where users select teams, join contests, and win prizes — with in-app purchase and payment integration.</p>
-      </div>
-      <div class="project-card">
-        <h4>Kumele</h4>
-        <p>Event management app where users create and join nearby events, with Google Maps integration.</p>
-      </div>
-      <div class="project-card">
-        <h4>I-Cash</h4>
-        <p>Digital wallet app with store and customer roles; QR-code and mobile-number based peer payments.</p>
-      </div>
-      <div class="project-card">
-        <h4>Kerala Eats & Mr. Merchant</h4>
-        <p>Dual-role food delivery app for customers and merchants, with delivery handoff to the customer's address.</p>
-      </div>
-      <div class="project-card">
-        <h4>Woow Food App</h4>
-        <p>Food ordering and delivery app with dedicated customer and delivery-staff roles.</p>
-      </div>
-      <div class="project-card">
-        <h4>Service Fellow</h4>
-        <p>Service-providing app connecting customers with service providers.</p>
-      </div>
-      <div class="project-card">
-        <h4>Cordial Inc.</h4>
-        <p>App for drivers to transport vehicles from one place to another.</p>
-      </div>
-      <div class="project-card">
-        <h4>Wustomers</h4>
-        <p>Admin app that generates a mini website / e-commerce store, with customizable design and product management.</p>
-      </div>
-      <div class="project-card">
-        <h4>TAG Comics2</h4>
-        <p>Comic-reading app built around South African characters.</p>
-      </div>
-      <div class="project-card">
-        <h4>Lovethis.place</h4>
-        <p>Local marketing app — search a place, capture a photo, add doodles, and share it.</p>
-      </div>
-      <div class="project-card">
-        <h4>Dairy Farming App</h4>
-        <p>App covering the operational aspects of running a dairy farm.</p>
-      </div>
-      <div class="project-card">
-        <h4>Taxi Booking App</h4>
-        <p>Driver and customer apps supporting single and shared taxi bookings.</p>
-      </div>
-      <div class="project-card">
-        <h4>JSG Navkar App</h4>
-        <p>Community app built for the JSG social group in Indore.</p>
-      </div>
-      <div class="project-card">
-        <h4>Dreamgraphs</h4>
-        <p>App for challenging yourself and others to tasks, dares, and challenges.</p>
-      </div>
-      <div class="project-card">
-        <h4>Appointment App</h4>
-        <p>App for booking and managing appointments with vendors.</p>
-      </div>
-      <div class="project-card">
-        <h4>Background Eraser App</h4>
-        <p>Utility app for removing the background from a selected picture.</p>
-      </div>
-      <div class="project-card">
-        <h4>Slimfluencer</h4>
-        <p>Wellness app to support weight loss through French and English audio content.</p>
-      </div>
-    </div>
-  </div>
-</section>
+      // ============================================================
+      // 1. GROUNDED PORTFOLIO DATA (Verified from ankytm.github.io)
+      // ============================================================
+      const ARCH_LAYERS = [
+        {
+          id: 'ui',
+          label: '01 · UI & Presentation',
+          subtitle: 'Declarative & Material UI',
+          items: ['Jetpack Compose', 'Android SDK', 'XML / Material UI', 'Navigation Component', 'Data Binding']
+        },
+        {
+          id: 'state',
+          label: '02 · State & Async',
+          subtitle: 'Structured Concurrency',
+          items: ['Kotlin Coroutines', 'Kotlin Flow', 'ViewModel / LiveData', 'RxJava']
+        },
+        {
+          id: 'arch',
+          label: '03 · Architecture & DI',
+          subtitle: 'Multi-Module Clean Systems',
+          items: ['Clean Architecture', 'MVVM', 'Modularization', 'Dagger-Hilt', 'Kotlin & Java']
+        },
+        {
+          id: 'sdks',
+          label: '04 · Data & Production SDKs',
+          subtitle: 'Commerce, Media & Telemetry',
+          items: ['Room DB / SQLite', 'Retrofit / REST', 'Juspay / Hyper SDK', 'Adobe · RudderStack · Snowplow', 'Firebase Remote Config', 'Media3 ExoPlayer']
+        }
+      ];
 
-<section id="education">
-  <div class="wrap">
-    <div class="section-head"><span class="section-num">06</span><h2>Education & Languages</h2></div>
-    <div class="info-grid">
-      <div class="info-card">
-        <h4>EDUCATION</h4>
-        <p class="primary">Bachelor of Engineering, Electronics & Communications</p>
-        <p>RGPV, Bhopal — Malwa Institute of Technology, Indore · 2011–2015</p>
-      </div>
-      <div class="info-card">
-        <h4>LANGUAGES</h4>
-        <p class="primary">Hindi — Native</p>
-        <p>English — Professional Proficiency</p>
-      </div>
-    </div>
-  </div>
-</section>
+      const EXPERIENCES = [
+        {
+          id: 'abylle',
+          role: 'Sr. Android Developer',
+          company: 'Abylle Solutions Pvt. Ltd',
+          period: 'Oct 2022 – Aug 2026',
+          badge: 'Flagship · 10M+ Users',
+          summary: 'Building the Tata CLiQ Luxury Android app with Jetpack Compose and modular Clean Architecture.',
+          bullets: [
+            'Migrated the Onboarding and Home screens to Jetpack Compose and optimized Search, PDP, and PLP pages.',
+            'Maintained a 99.9% crash-free session rate across 10M+ users by resolving critical memory leaks and ANRs.',
+            'Led modularization efforts that cut bug reports by ~20% and reduced load times by ~25%.',
+            'Integrated Adobe Analytics, RudderStack, and Snowplow with Firebase Remote Config A/B testing.',
+            'Implemented Juspay / Hyper SDK for secure checkout flows.'
+          ],
+          tags: ['Kotlin', 'Jetpack Compose', 'Clean Architecture', 'Modularization', 'Juspay SDK', 'RudderStack', 'Adobe Analytics']
+        },
+        {
+          id: 'webvillee',
+          role: 'Android Developer',
+          company: 'Webvillee Technology Pvt. Ltd',
+          period: 'Nov 2020 – Aug 2022',
+          badge: 'Multi-Product Delivery',
+          summary: 'Implemented core features across multiple client products, optimized API layers and caching, and improved loading performance across apps.',
+          bullets: [
+            'Delivered end-to-end Android features across multiple client products.',
+            'Optimized REST API layers and local caching strategies to improve app loading performance.'
+          ],
+          tags: ['Kotlin', 'Java', 'MVVM', 'Retrofit', 'Caching', 'Performance']
+        },
+        {
+          id: 'ssapps',
+          role: 'Android Developer',
+          company: 'SS Apps & Webs Technologies Pvt. Ltd',
+          period: 'Mar 2019 – Jun 2020',
+          badge: 'Production Apps',
+          summary: 'Integrated Material Design UI, Data Binding, and In-App Purchases across production apps in a fast-paced service environment.',
+          bullets: [
+            'Built responsive Material Design interfaces with Android Data Binding.',
+            'Implemented Google Play In-App Purchases across live production applications.'
+          ],
+          tags: ['Java', 'Kotlin', 'Material UI', 'Data Binding', 'In-App Purchases']
+        },
+        {
+          id: 'makerites',
+          role: 'Android Developer',
+          company: 'Makerites InfoTech Pvt. Ltd',
+          period: 'Aug 2018 – Feb 2019',
+          badge: 'Individual Contributor',
+          summary: 'Delivered Android apps as an individual contributor alongside the backend team across multiple client projects.',
+          bullets: [
+            'Owned Android client implementation end-to-end in close collaboration with backend engineers.',
+            'Shipped multiple client-facing mobile applications.'
+          ],
+          tags: ['Android SDK', 'Java', 'REST APIs', 'JSON']
+        },
+        {
+          id: 'techrific',
+          role: 'Android Developer',
+          company: 'Techrific Technologies Pvt. Ltd',
+          period: 'Apr 2017 – Jul 2018',
+          badge: 'Foundation',
+          summary: 'Started as an Android developer trainee, progressing to live client projects and building foundational skills across the stack.',
+          bullets: [
+            'Progressed rapidly from Android trainee to shipping live production client applications.',
+            'Established strong fundamentals in Android lifecycle, UI layouts, and API integration.'
+          ],
+          tags: ['Android SDK', 'Java', 'SQLite', 'XML UI']
+        }
+      ];
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Open to Senior Android Opportunities</h2>
-    <p>Available for full-time product engineering roles with strong teams and meaningful products.</p>
-    <div class="cta-row" style="justify-content:center;">
-      <a class="btn btn-primary" href="mailto:ankytmaheshwari@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ankytmaheshwari/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/ankytm" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="copyright">© 2026 Ankit Maheshwari — Senior Android Engineer</div>
-  </div>
-</footer>
+      const SKILL_GROUPS = [
+        { type: 'core', icon: 'code-2', title: 'Languages', items: ['Kotlin', 'Java'] },
+        { type: 'core', icon: 'smartphone', title: 'Android', items: ['Jetpack Compose', 'Android SDK', 'XML / Material UI'] },
+        { type: 'core', icon: 'blocks', title: 'Architecture', items: ['MVVM', 'Clean Architecture', 'Modularization', 'ViewModel / LiveData', 'Dependency Injection (Dagger-Hilt)', 'Navigation Component'] },
+        { type: 'core', icon: 'cpu', title: 'Async / Data', items: ['Coroutines', 'Flow', 'RxJava', 'Room DB', 'SQLite', 'Data Binding'] },
+        { type: 'core', icon: 'git-branch', title: 'Tools & Process', items: ['Git', 'JIRA', 'Agile / Scrum / Kanban', 'CI/CD'] },
+        { type: 'sdk', icon: 'bar-chart-3', title: 'Analytics', items: ['Adobe Analytics', 'RudderStack', 'Snowplow', 'Firebase Remote Config (A/B Testing)'] },
+        { type: 'sdk', icon: 'credit-card', title: 'Payments', items: ['Juspay / Hyper SDK', 'In-App Purchases', 'Secure Checkout'] },
+        { type: 'sdk', icon: 'map-pin', title: 'Maps & Location', items: ['Google Maps API', 'Geo Features'] },
+        { type: 'sdk', icon: 'play-circle', title: 'Media', items: ['Media3 ExoPlayer', 'Video Feed Systems'] },
+        { type: 'sdk', icon: 'server', title: 'Backend', items: ['REST APIs', 'JSON Parsing', 'Retrofit'] },
+        { type: 'sdk', icon: 'shield-check', title: 'Quality', items: ['Firebase Crashlytics', 'CI/CD'] }
+      ];
 
+      const PROJECTS = [
+        {
+          id: 'tata-cliq-luxury',
+          name: 'Tata CLiQ Luxury',
+          category: 'E-Commerce & Fintech',
+          featured: true,
+          desc: 'Flagship luxury e-commerce Android app built with Jetpack Compose and Clean Architecture at Abylle Solutions.',
+          highlights: [
+            'Migrated Onboarding and Home screens to Jetpack Compose; optimized Search, PDP, and PLP pages.',
+            '99.9% crash-free session rate across 10M+ users via memory leak & ANR resolution.',
+            '~20% reduction in bug reports and ~25% faster load times through modularization.',
+            'Integrated Juspay/Hyper SDK checkout, Adobe Analytics, RudderStack, Snowplow, and Firebase Remote Config.'
+          ],
+          tags: ['Jetpack Compose', 'Clean Architecture', '10M+ Users', '99.9% Crash-Free', 'Juspay SDK'],
+          link: 'https://play.google.com/store/apps/details?id=com.tataunistore.luxury&hl=en_IN',
+          linkLabel: 'View on Play Store'
+        },
+        {
+          id: 'videofeed',
+          name: 'VideoFeed',
+          category: 'Media & Social',
+          featured: true,
+          desc: 'Android video feed app built with Media3 ExoPlayer and a custom controller synced to DefaultTimeBar.',
+          highlights: [
+            'Implemented smooth feed video playback using AndroidX Media3 ExoPlayer.',
+            'Built a custom media controller synchronized accurately with DefaultTimeBar.'
+          ],
+          tags: ['Kotlin', 'Media3 ExoPlayer', 'Custom UI', 'Open Source'],
+          link: 'https://github.com/ankytm/VIdeoFeed',
+          linkLabel: 'View on GitHub'
+        },
+        {
+          id: 'tmdb-app',
+          name: 'TMDB-App',
+          category: 'Media & Social',
+          featured: true,
+          desc: 'Movie discovery app in Kotlin using Retrofit and Room, built with offline support and search.',
+          highlights: [
+            'Offline-first architecture combining Retrofit network sync with Room local persistence.',
+            'Fast movie discovery and search experience written in Kotlin.'
+          ],
+          tags: ['Kotlin', 'Retrofit', 'Room DB', 'Offline-First', 'Open Source'],
+          link: 'https://github.com/ankytm/TMDB-App',
+          linkLabel: 'View on GitHub'
+        },
+        { id: 'bounty-sports', name: 'Bounty Sports', category: 'E-Commerce & Fintech', featured: false, desc: 'Daily fantasy sports app where users select teams, join contests, and win prizes — with in-app purchase and payment integration.', tags: ['Fantasy Sports', 'In-App Purchases', 'Payments'] },
+        { id: 'kumele', name: 'Kumele', category: 'Media & Social', featured: false, desc: 'Event management app where users create and join nearby events, with Google Maps integration.', tags: ['Events', 'Google Maps API', 'Geo Features'] },
+        { id: 'i-cash', name: 'I-Cash', category: 'E-Commerce & Fintech', featured: false, desc: 'Digital wallet app with store and customer roles; QR-code and mobile-number based peer payments.', tags: ['Fintech', 'Digital Wallet', 'QR Payments'] },
+        { id: 'kerala-eats', name: 'Kerala Eats & Mr. Merchant', category: 'Food & Logistics', featured: false, desc: 'Dual-role food delivery app for customers and merchants, with delivery handoff to the customer\'s address.', tags: ['Food Delivery', 'Dual-Role', 'Location'] },
+        { id: 'woow-food', name: 'Woow Food App', category: 'Food & Logistics', featured: false, desc: 'Food ordering and delivery app with dedicated customer and delivery-staff roles.', tags: ['Food Ordering', 'Delivery Staff', 'Android'] },
+        { id: 'service-fellow', name: 'Service Fellow', category: 'Utilities & Services', featured: false, desc: 'Service-providing app connecting customers with service providers.', tags: ['Marketplace', 'On-Demand Services'] },
+        { id: 'cordial-inc', name: 'Cordial Inc.', category: 'Food & Logistics', featured: false, desc: 'App for drivers to transport vehicles from one place to another.', tags: ['Logistics', 'Driver App', 'Transport'] },
+        { id: 'wustomers', name: 'Wustomers', category: 'E-Commerce & Fintech', featured: false, desc: 'Admin app that generates a mini website / e-commerce store, with customizable design and product management.', tags: ['E-Commerce', 'Store Builder', 'Admin App'] },
+        { id: 'tag-comics2', name: 'TAG Comics2', category: 'Media & Social', featured: false, desc: 'Comic-reading app built around South African characters.', tags: ['Media', 'Reader App', 'Android'] },
+        { id: 'lovethis-place', name: 'Lovethis.place', category: 'Media & Social', featured: false, desc: 'Local marketing app — search a place, capture a photo, add doodles, and share it.', tags: ['Local Discovery', 'Camera', 'Social Sharing'] },
+        { id: 'dairy-farming', name: 'Dairy Farming App', category: 'Utilities & Services', featured: false, desc: 'App covering the operational aspects of running a dairy farm.', tags: ['Operations', 'Enterprise Utility'] },
+        { id: 'taxi-booking', name: 'Taxi Booking App', category: 'Food & Logistics', featured: false, desc: 'Driver and customer apps supporting single and shared taxi bookings.', tags: ['Mobility', 'Maps', 'Dual-Role'] },
+        { id: 'jsg-navkar', name: 'JSG Navkar App', category: 'Media & Social', featured: false, desc: 'Community app built for the JSG social group in Indore.', tags: ['Community', 'Social'] },
+        { id: 'dreamgraphs', name: 'Dreamgraphs', category: 'Media & Social', featured: false, desc: 'App for challenging yourself and others to tasks, dares, and challenges.', tags: ['Social', 'Challenges'] },
+        { id: 'appointment-app', name: 'Appointment App', category: 'Utilities & Services', featured: false, desc: 'App for booking and managing appointments with vendors.', tags: ['Scheduling', 'Booking'] },
+        { id: 'background-eraser', name: 'Background Eraser App', category: 'Utilities & Services', featured: false, desc: 'Utility app for removing the background from a selected picture.', tags: ['Image Processing', 'Utility'] },
+        { id: 'slimfluencer', name: 'Slimfluencer', category: 'Utilities & Services', featured: false, desc: 'Wellness app to support weight loss through French and English audio content.', tags: ['Wellness', 'Audio', 'Multilingual'] }
+      ];
+
+      const CATEGORIES = [
+        'All',
+        'Featured',
+        'E-Commerce & Fintech',
+        'Food & Logistics',
+        'Media & Social',
+        'Utilities & Services'
+      ];
+
+      // ============================================================
+      // 2. STATE
+      // ============================================================
+      const state = {
+        theme: 'dark',
+        heroTab: 'live',
+        activeArchLayer: 'ui',
+        expandedExpIds: new Set(['abylle']),
+        skillTab: 'all',
+        projectCategory: 'All',
+        projectSearch: '',
+        cmdSelectedIndex: 0
+      };
+
+      // ============================================================
+      // 3. UTILITIES (Toast, Clipboard, Theme, Spotlight, 3D Tilt)
+      // ============================================================
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Copy failed — please select manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        try { localStorage.setItem('ankit_portfolio_theme', theme); } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem('ankit_portfolio_theme'); } catch (e) {}
+        applyTheme(saved === 'light' ? 'light' : 'dark');
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Cursor Spotlight Glow across cards
+      function initSpotlights() {
+        document.addEventListener('pointermove', (e) => {
+          const card = e.target.closest('.spotlight-card');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      }
+
+      // 3D Tilt for Flagship Android Phone
+      function initPhoneTilt() {
+        const stage = document.getElementById('phoneStage');
+        const chassis = document.getElementById('phoneChassis');
+        if (!stage || !chassis) return;
+
+        stage.addEventListener('pointermove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          chassis.style.transform = `rotateY(${(x * 11).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
+        });
+
+        stage.addEventListener('pointerleave', () => {
+          chassis.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // Scroll Reveal Observer
+      function initScrollReveal() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('visible'));
+          return;
+        }
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        els.forEach((el) => obs.observe(el));
+      }
+
+      // ============================================================
+      // 4. RENDERERS
+      // ============================================================
+      function renderArchInteractive() {
+        const container = document.getElementById('archLayers');
+        const inspector = document.getElementById('archInspector');
+        container.innerHTML = ARCH_LAYERS.map((layer) => {
+          const isActive = layer.id === state.activeArchLayer;
+          return `
+            <button type="button" data-arch-id="${layer.id}"
+                    class="w-full text-left px-3 py-2 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                      isActive
+                        ? 'bg-[#3DDC84]/15 border-[#3DDC84]/50 text-white'
+                        : 'bg-white/[0.03] border-white/10 text-slate-400 hover:border-white/25 hover:text-slate-200'
+                    }">
+              <div>
+                <div class="font-mono text-[11px] font-semibold ${isActive ? 'text-[#3DDC84]' : ''}">${layer.label}</div>
+                <div class="text-[10px] opacity-75">${layer.subtitle}</div>
+              </div>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
+                ${layer.items.length}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        const active = ARCH_LAYERS.find((l) => l.id === state.activeArchLayer) || ARCH_LAYERS[0];
+        inspector.innerHTML = `
+          <div class="font-mono text-[10px] text-[#3DDC84] mb-1.5">${active.label}</div>
+          <div class="flex flex-wrap gap-1">
+            ${active.items.map((item) => `
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/10 border border-white/10 text-slate-100">
+                ${item}
+              </span>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderExperience() {
+        const list = document.getElementById('experienceList');
+        const allExpanded = state.expandedExpIds.size === EXPERIENCES.length;
+        document.getElementById('toggleAllExpLabel').textContent = allExpanded ? 'Collapse All Roles' : 'Expand All Roles';
+
+        list.innerHTML = EXPERIENCES.map((exp, idx) => {
+          const isOpen = state.expandedExpIds.has(exp.id);
+          return `
+            <div class="relative sm:pl-12">
+              <span class="hidden sm:flex absolute left-[11px] top-7 w-4 h-4 rounded-full items-center justify-center ${
+                idx === 0
+                  ? 'bg-[#3DDC84]/25 ring-4 ring-[#3DDC84]/10'
+                  : 'bg-slate-200 dark:bg-white/10'
+              }">
+                <span class="w-2 h-2 rounded-full ${idx === 0 ? 'bg-emerald-600 dark:bg-[#3DDC84]' : 'bg-slate-400 dark:bg-slate-500'}"></span>
+              </span>
+
+              <article class="spotlight-card rounded-3xl overflow-hidden ${idx === 0 ? 'border-emerald-500/35' : ''}">
+                <button type="button" data-exp-toggle="${exp.id}" aria-expanded="${isOpen}"
+                        class="w-full text-left p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-base sm:text-lg font-bold tracking-tight">${exp.role}</h3>
+                      <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full ${idx === 0 ? 'accent-pill' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400'}">
+                        ${exp.badge}
+                      </span>
+                    </div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400 font-medium">${exp.company}</div>
+                  </div>
+                  <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">${exp.period}</span>
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}">
+                      <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </span>
+                  </div>
+                </button>
+
+                <div class="${isOpen ? 'block' : 'hidden'} px-5 pb-6 sm:px-6 border-t border-slate-200/70 dark:border-white/5 pt-4 space-y-4">
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${exp.summary}</p>
+                  <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                    ${exp.bullets.map((b) => `
+                      <li class="flex items-start gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-[#3DDC84] mt-2 shrink-0"></span>
+                        <span class="leading-relaxed">${b}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${exp.tags.map((t) => `
+                      <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-white/5">
+                        ${t}
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              </article>
+            </div>
+          `;
+        }).join('');
+        refreshIcons();
+      }
+
+      function renderSkills() {
+        const grid = document.getElementById('skillsGrid');
+        const filtered = SKILL_GROUPS.filter((g) => state.skillTab === 'all' || g.type === state.skillTab);
+
+        grid.innerHTML = filtered.map((group) => `
+          <div class="spotlight-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-[#3DDC84] flex items-center justify-center">
+                  <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+                </div>
+                <h3 class="text-sm font-bold tracking-tight">${group.title}</h3>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400">
+                ${group.type === 'core' ? 'Core' : 'SDK'}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${group.items.map((item) => `
+                <span class="text-xs px-3 py-1 rounded-full bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                  ${item}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+        refreshIcons();
+      }
+
+      function renderFeaturedProjects() {
+        const container = document.getElementById('featuredProjectsGrid');
+        const featured = PROJECTS.filter((p) => p.featured);
+
+        container.innerHTML = featured.map((p, idx) => {
+          const isHero = idx === 0;
+          return `
+            <div class="${isHero ? 'lg:col-span-6' : 'lg:col-span-3'} spotlight-card spotlight-interactive rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden">
+              ${isHero ? '<div class="absolute -right-14 -top-14 w-52 h-52 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: radial-gradient(circle, #3DDC84 0%, transparent 70%);"></div>' : ''}
+              <div class="space-y-3.5 relative">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full accent-pill">
+                    ${isHero ? 'Flagship · 10M+ Users' : 'Open Source'}
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">0${idx + 1}</span>
+                </div>
+                <h3 class="${isHero ? 'text-2xl sm:text-3xl' : 'text-xl'} font-extrabold tracking-tight">${p.name}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.desc}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${p.tags.map((t) => `
+                    <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-white/10">
+                      ${t}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-200/70 dark:border-white/5 relative">
+                <a href="${p.link}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-xs font-semibold accent-text hover:underline">
+                  <span>${p.linkLabel}</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <button type="button" data-open-project="${p.id}"
+                        class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white inline-flex items-center gap-1">
+                  <span>Inspect</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        refreshIcons();
+      }
+
+      function getFilteredProjects() {
+        const q = state.projectSearch.trim().toLowerCase();
+        return PROJECTS.filter((p) => {
+          const matchesCat =
+            state.projectCategory === 'All' ||
+            (state.projectCategory === 'Featured' ? p.featured : p.category === state.projectCategory);
+          const matchesQuery =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.desc.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.tags.some((t) => t.toLowerCase().includes(q));
+          return matchesCat && matchesQuery;
+        });
+      }
+
+      function renderCategoryPills() {
+        const wrap = document.getElementById('projectCategoryPills');
+        wrap.innerHTML = CATEGORIES.map((cat) => {
+          const count = cat === 'All'
+            ? PROJECTS.length
+            : cat === 'Featured'
+              ? PROJECTS.filter((p) => p.featured).length
+              : PROJECTS.filter((p) => p.category === cat).length;
+          const active = state.projectCategory === cat;
+          return `
+            <button type="button" data-project-cat="${cat}"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all inline-flex items-center gap-1.5 ${
+                      active
+                        ? 'bg-emerald-600 dark:bg-[#3DDC84] text-white dark:text-obsidian-950 font-semibold shadow-sm'
+                        : 'spotlight-card text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+                    }">
+              <span>${cat}</span>
+              <span class="font-mono text-[10px] opacity-75 tabular-nums">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderProjectsArchive() {
+        const grid = document.getElementById('projectsArchiveGrid');
+        const empty = document.getElementById('projectsEmptyState');
+        const badge = document.getElementById('projectCountBadge');
+        const filtered = getFilteredProjects();
+
+        badge.textContent = `${filtered.length} ${filtered.length === 1 ? 'app' : 'apps'}`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map((p) => `
+          <div class="spotlight-card spotlight-interactive rounded-3xl p-5 flex flex-col justify-between gap-4 cursor-pointer" data-open-project="${p.id}">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">${p.category}</span>
+                ${p.link ? '<i data-lucide="external-link" class="w-3.5 h-3.5 accent-text shrink-0"></i>' : ''}
+              </div>
+              <h4 class="text-base font-bold tracking-tight">${p.name}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">${p.desc}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2.5 border-t border-slate-200/60 dark:border-white/5">
+              ${p.tags.slice(0, 3).map((t) => `
+                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400">
+                  ${t}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+        refreshIcons();
+      }
+
+      // ============================================================
+      // 5. PROJECT MODAL & COMMAND PALETTE
+      // ============================================================
+      function openProjectModal(projectId) {
+        const p = PROJECTS.find((item) => item.id === projectId);
+        if (!p) return;
+
+        document.getElementById('modalProjectCategory').textContent = p.category;
+        document.getElementById('modalProjectTitle').textContent = p.name;
+        document.getElementById('modalProjectDesc').textContent = p.desc;
+
+        const hlWrap = document.getElementById('modalProjectHighlightsWrap');
+        const hlList = document.getElementById('modalProjectHighlights');
+        if (p.highlights && p.highlights.length > 0) {
+          hlWrap.classList.remove('hidden');
+          hlList.innerHTML = p.highlights.map((h) => `
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-[#3DDC84] mt-1.5 shrink-0"></span>
+              <span>${h}</span>
+            </li>
+          `).join('');
+        } else {
+          hlWrap.classList.add('hidden');
+          hlList.innerHTML = '';
+        }
+
+        document.getElementById('modalProjectTags').innerHTML = p.tags.map((t) => `
+          <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-white/10">
+            ${t}
+          </span>
+        `).join('');
+
+        const linkWrap = document.getElementById('modalProjectLinkWrap');
+        if (p.link) {
+          linkWrap.innerHTML = `
+            <a href="${p.link}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-[#3DDC84] dark:hover:bg-[#5AF09E] text-white dark:text-obsidian-950 transition-colors">
+              <span>${p.linkLabel || 'Open Link'}</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          `;
+        } else {
+          linkWrap.innerHTML = `<span class="text-xs text-slate-500 dark:text-slate-400 font-mono">Production Client App</span>`;
+        }
+
+        document.getElementById('projectModal').classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function closeProjectModal() {
+        document.getElementById('projectModal').classList.add('hidden');
+      }
+
+      const CMD_ACTIONS = [
+        { id: 'jump-about', label: 'Jump to Impact & Philosophy', icon: 'sparkles', run: () => scrollToSection('#about') },
+        { id: 'jump-exp', label: 'Jump to Work Experience (5 roles)', icon: 'briefcase', run: () => scrollToSection('#experience') },
+        { id: 'jump-skills', label: 'Jump to Core Stack & SDKs', icon: 'layers', run: () => scrollToSection('#architecture') },
+        { id: 'jump-projects', label: 'Jump to Flagship & 20-App Archive', icon: 'smartphone', run: () => scrollToSection('#projects') },
+        { id: 'jump-contact', label: 'Jump to Education & Contact', icon: 'mail', run: () => scrollToSection('#contact') },
+        { id: 'copy-email', label: 'Copy Email (ankytmaheshwari@gmail.com)', icon: 'copy', run: () => copyText('ankytmaheshwari@gmail.com', 'Email copied to clipboard') },
+        { id: 'toggle-theme', label: 'Toggle Light / Dark Theme', icon: 'sun-moon', run: () => { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); showToast(`Switched to ${state.theme} mode`); } },
+        { id: 'open-resume', label: 'Open Resume Folder (Google Drive)', icon: 'file-text', run: () => window.open('https://drive.google.com/drive/folders/1QABWomVNbweyRa2ZkLsp3GvQ1e0v9iIk?usp=sharing', '_blank', 'noopener,noreferrer') },
+        { id: 'open-github', label: 'Open GitHub Profile (github.com/ankytm)', icon: 'github', run: () => window.open('https://github.com/ankytm', '_blank', 'noopener,noreferrer') },
+        { id: 'open-linkedin', label: 'Open LinkedIn Profile', icon: 'linkedin', run: () => window.open('https://www.linkedin.com/in/ankytmaheshwari/', '_blank', 'noopener,noreferrer') }
+      ];
+
+      function scrollToSection(hash) {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function getFilteredCommands() {
+        const q = document.getElementById('cmdInput').value.trim().toLowerCase();
+        return CMD_ACTIONS.filter((a) => !q || a.label.toLowerCase().includes(q));
+      }
+
+      function renderCmdResults() {
+        const wrap = document.getElementById('cmdResults');
+        const items = getFilteredCommands();
+        if (state.cmdSelectedIndex >= items.length) state.cmdSelectedIndex = 0;
+
+        if (items.length === 0) {
+          wrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No matching commands.</div>`;
+          return;
+        }
+
+        wrap.innerHTML = items.map((item, idx) => `
+          <button type="button" data-cmd-id="${item.id}"
+                  class="w-full text-left px-3.5 py-2.5 rounded-2xl text-sm flex items-center gap-3 transition-colors ${
+                    idx === state.cmdSelectedIndex
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-[#3DDC84] font-medium'
+                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
+                  }">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+            <span>${item.label}</span>
+          </button>
+        `).join('');
+        refreshIcons();
+      }
+
+      function openCmdPalette() {
+        const modal = document.getElementById('cmdModal');
+        const input = document.getElementById('cmdInput');
+        input.value = '';
+        state.cmdSelectedIndex = 0;
+        modal.classList.remove('hidden');
+        renderCmdResults();
+        setTimeout(() => input.focus(), 30);
+      }
+
+      function closeCmdPalette() {
+        document.getElementById('cmdModal').classList.add('hidden');
+      }
+
+      // ============================================================
+      // 6. EVENTS & SCROLLSPY
+      // ============================================================
+      function setupScrollSpy() {
+        const sections = ['about', 'experience', 'architecture', 'projects', 'contact']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        if (!('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px' });
+
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      function bindEvents() {
+        // Theme Toggle
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+          showToast(`Switched to ${state.theme} mode`);
+        });
+
+        // Mobile Nav
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Phone 3-Tab Switcher
+        const tabs = {
+          live: { btn: document.getElementById('heroTabLiveApp'), panel: document.getElementById('heroPanelLiveApp') },
+          logcat: { btn: document.getElementById('heroTabLogcat'), panel: document.getElementById('heroPanelLogcat') },
+          arch: { btn: document.getElementById('heroTabArch'), panel: document.getElementById('heroPanelArch') }
+        };
+
+        function setHeroTab(key) {
+          state.heroTab = key;
+          Object.keys(tabs).forEach((k) => {
+            const active = k === key;
+            tabs[k].panel.classList.toggle('hidden', !active);
+            tabs[k].btn.className = active
+              ? 'py-1.5 rounded-xl font-semibold bg-[#3DDC84] text-obsidian-950 transition-all'
+              : 'py-1.5 rounded-xl font-medium text-slate-400 hover:text-white transition-all';
+          });
+        }
+        tabs.live.btn.addEventListener('click', () => setHeroTab('live'));
+        tabs.logcat.btn.addEventListener('click', () => setHeroTab('logcat'));
+        tabs.arch.btn.addEventListener('click', () => setHeroTab('arch'));
+
+        // Architecture layers inside phone
+        document.getElementById('archLayers').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-arch-id]');
+          if (!btn) return;
+          state.activeArchLayer = btn.getAttribute('data-arch-id');
+          renderArchInteractive();
+        });
+
+        // Copy Email & Recruiter Brief
+        const copyEmail = () => copyText('ankytmaheshwari@gmail.com', 'Email copied: ankytmaheshwari@gmail.com');
+        document.getElementById('heroCopyEmailBtn').addEventListener('click', copyEmail);
+        document.getElementById('contactCopyEmailBtn').addEventListener('click', copyEmail);
+
+        document.getElementById('copyBriefBtn').addEventListener('click', () => {
+          const brief = [
+            'Ankit Maheshwari — Senior Android Engineer (8+ Years)',
+            'Location: Bangalore, KA | Available for full-time roles',
+            'Stack: Kotlin, Java, Jetpack Compose, Clean Architecture, MVVM, Coroutines/Flow, Dagger-Hilt',
+            'Impact: Tata CLiQ Luxury (10M+ users, 99.9% crash-free, ~25% faster load times, ~20% fewer bugs), 20+ apps shipped',
+            'Email: ankytmaheshwari@gmail.com | GitHub: https://github.com/ankytm | LinkedIn: https://www.linkedin.com/in/ankytmaheshwari/'
+          ].join('\n');
+          copyText(brief, 'Recruiter profile brief copied');
+        });
+
+        // Experience accordion
+        document.getElementById('experienceList').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exp-toggle]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-exp-toggle');
+          if (state.expandedExpIds.has(id)) state.expandedExpIds.delete(id);
+          else state.expandedExpIds.add(id);
+          renderExperience();
+        });
+
+        document.getElementById('toggleAllExpBtn').addEventListener('click', () => {
+          if (state.expandedExpIds.size === EXPERIENCES.length) state.expandedExpIds.clear();
+          else EXPERIENCES.forEach((e) => state.expandedExpIds.add(e.id));
+          renderExperience();
+        });
+
+        // Skills Tabs
+        document.querySelectorAll('.skill-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.skillTab = btn.getAttribute('data-skill-tab');
+            document.querySelectorAll('.skill-tab-btn').forEach((b) => {
+              const active = b.getAttribute('data-skill-tab') === state.skillTab;
+              b.className = active
+                ? 'skill-tab-btn px-4 py-1.5 rounded-full transition-all bg-emerald-600 dark:bg-[#3DDC84] text-white dark:text-obsidian-950 font-semibold'
+                : 'skill-tab-btn px-4 py-1.5 rounded-full transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            });
+            renderSkills();
+          });
+        });
+
+        // Project Category Filter
+        document.getElementById('projectCategoryPills').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-project-cat]');
+          if (!btn) return;
+          state.projectCategory = btn.getAttribute('data-project-cat');
+          renderCategoryPills();
+          renderProjectsArchive();
+        });
+
+        // Project Search
+        const searchInput = document.getElementById('projectSearchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', () => {
+          state.projectSearch = searchInput.value;
+          clearSearchBtn.classList.toggle('hidden', !state.projectSearch);
+          renderProjectsArchive();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          state.projectSearch = '';
+          clearSearchBtn.classList.add('hidden');
+          renderProjectsArchive();
+          searchInput.focus();
+        });
+        document.getElementById('resetProjectFiltersBtn').addEventListener('click', () => {
+          searchInput.value = '';
+          state.projectSearch = '';
+          state.projectCategory = 'All';
+          clearSearchBtn.classList.add('hidden');
+          renderCategoryPills();
+          renderProjectsArchive();
+        });
+
+        // Project Modal Triggers
+        ['featuredProjectsGrid', 'projectsArchiveGrid'].forEach((gridId) => {
+          document.getElementById(gridId).addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            const trigger = e.target.closest('[data-open-project]');
+            if (!trigger) return;
+            openProjectModal(trigger.getAttribute('data-open-project'));
+          });
+        });
+        document.getElementById('closeProjectModalBtn').addEventListener('click', closeProjectModal);
+        document.getElementById('closeProjectModalFooterBtn').addEventListener('click', closeProjectModal);
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+          if (e.target.id === 'projectModal') closeProjectModal();
+        });
+
+        // Command Palette
+        document.getElementById('cmdPaletteBtn').addEventListener('click', openCmdPalette);
+        document.getElementById('mobileCmdBtn').addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          openCmdPalette();
+        });
+        document.getElementById('closeCmdBtn').addEventListener('click', closeCmdPalette);
+        document.getElementById('cmdModal').addEventListener('click', (e) => {
+          if (e.target.id === 'cmdModal') closeCmdPalette();
+        });
+        document.getElementById('cmdInput').addEventListener('input', () => {
+          state.cmdSelectedIndex = 0;
+          renderCmdResults();
+        });
+        document.getElementById('cmdResults').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cmd-id]');
+          if (!btn) return;
+          const cmd = CMD_ACTIONS.find((a) => a.id === btn.getAttribute('data-cmd-id'));
+          closeCmdPalette();
+          if (cmd) cmd.run();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            const isOpen = !document.getElementById('cmdModal').classList.contains('hidden');
+            isOpen ? closeCmdPalette() : openCmdPalette();
+            return;
+          }
+          if (e.key === 'Escape') {
+            closeCmdPalette();
+            closeProjectModal();
+            return;
+          }
+          if (!document.getElementById('cmdModal').classList.contains('hidden')) {
+            const items = getFilteredCommands();
+            if (!items.length) return;
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              state.cmdSelectedIndex = (state.cmdSelectedIndex + 1) % items.length;
+              renderCmdResults();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              state.cmdSelectedIndex = (state.cmdSelectedIndex - 1 + items.length) % items.length;
+              renderCmdResults();
+            } else if (e.key === 'Enter') {
+              e.preventDefault();
+              const cmd = items[state.cmdSelectedIndex];
+              closeCmdPalette();
+              if (cmd) cmd.run();
+            }
+          }
+        });
+      }
+
+      // ============================================================
+      // 7. INIT
+      // ============================================================
+      initTheme();
+      renderArchInteractive();
+      renderExperience();
+      renderSkills();
+      renderFeaturedProjects();
+      renderCategoryPills();
+      renderProjectsArchive();
+      bindEvents();
+      setupScrollSpy();
+      initSpotlights();
+      initPhoneTilt();
+      initScrollReveal();
+      refreshIcons();
+    })();
+  </script>
 </body>
 </html>
